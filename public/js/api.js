@@ -6,7 +6,7 @@ async function request(url, body, { raw = false } = {}) {
   try {
     res = await fetch(url, {
       method: 'POST',
-      headers: body instanceof FormData ? { 'X-Wonder Resume': '1' } : { 'Content-Type': 'application/json', 'X-Wonder Resume': '1' },
+      headers: body instanceof FormData ? { 'X-Wonder-Resume': '1' } : { 'Content-Type': 'application/json', 'X-Wonder-Resume': '1' },
       credentials: 'same-origin',
       body: body instanceof FormData ? body : JSON.stringify(body || {}),
     });

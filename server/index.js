@@ -54,4 +54,5 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ error: status === 413 ? 'Request too large. Shorten the text and try again.' : status < 500 && err.expose ? err.message : 'Something went wrong.' });
 });
 
-app.listen(PORT, () => console.log(`Wonder Resume running at http://localhost:${PORT}`));
+export default app;
+if (!process.env.VERCEL) app.listen(PORT, () => console.log(`Wonder Resume running at http://localhost:${PORT}`));

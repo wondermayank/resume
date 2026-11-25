@@ -47,7 +47,7 @@ export function cors(req, res, next) {
     res.set({
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Methods': 'GET, POST',
-      'Access-Control-Allow-Headers': 'Content-Type, X-Wonder Resume',
+      'Access-Control-Allow-Headers': 'Content-Type, X-Wonder-Resume',
       'Access-Control-Expose-Headers': 'X-AI-Remaining-Today, X-AI-Cache',
       'Access-Control-Max-Age': '86400',
       'Cross-Origin-Resource-Policy': 'cross-origin',
@@ -67,7 +67,7 @@ export function sameOriginOnly(req, res, next) {
   const host = req.headers.host;
   const origin = req.headers.origin;
   const okOrigin = !origin || allowed.has(origin) || origin === `http://${host}` || origin === `https://${host}`;
-  if (!okOrigin || req.get('X-Wonder Resume') !== '1') {
+  if (!okOrigin || req.get('X-Wonder-Resume') !== '1') {
     return res.status(403).json({ error: 'Request blocked.' });
   }
   next();
