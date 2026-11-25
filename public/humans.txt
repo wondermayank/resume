@@ -1,0 +1,9 @@
+/* TEAM */
+Creator: Wondermayank
+Site: https://wondermayank.in
+Location: Indore, India
+
+/* SITE */
+Name: Wonder Resume
+Standards: HTML5, CSS3, ES modules
+Components: intro.js, Google Gemini (AI), PDFKit, docx

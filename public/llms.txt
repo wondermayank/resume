@@ -1,0 +1,30 @@
+# Wonder Resume
+
+> Wonder Resume is a free, AI-powered ATS resume builder for Indian students and job seekers. It builds, optimises and exports ATS-friendly resumes (PDF and DOCX) with no sign-up and no watermark. Made by Wondermayank (https://wondermayank.in).
+
+Site: https://resume.wondermayank.in/
+Resumes are stored only in the user's browser. The AI never invents facts: it rephrases what the user provides.
+
+## Main features
+- Create a resume with AI from plain-words input (Hindi-English mix is fine)
+- Upload and improve an existing resume (PDF, DOCX or TXT, max 5 MB)
+- 22 templates: 18 ATS-safe single-column designs and 4 creative ones
+- ATS Checker: 10 compatibility checks with one-click fixes
+- Job Optimiser: paste a job description, get a match score and a tailored version
+- Downloads: PDF (selectable text) and DOCX, free, no watermark
+
+## AI tools
+- AI Cover Letter Generator
+- LinkedIn Summary Generator
+- Interview Question Generator
+- Skills Gap Analyser
+- Job Description Simplifier
+
+## Docs
+- [Full description for LLMs](https://resume.wondermayank.in/llms-full.txt): detailed facts, FAQ and limits
+- [Sitemap](https://resume.wondermayank.in/sitemap.xml)
+- [Contact](https://wondermayank.in/contact)
+
+## Optional
+- [Wondermayank portfolio](https://wondermayank.in/)
+- [More free tools](https://project.wondermayank.in/)

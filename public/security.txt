@@ -1,0 +1,4 @@
+Contact: https://wondermayank.in/contact
+Expires: 2027-11-25T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://resume.wondermayank.in/.well-known/security.txt

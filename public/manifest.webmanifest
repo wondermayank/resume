@@ -1,0 +1,18 @@
+{
+  "name": "Wonder Resume",
+  "short_name": "WonderResume",
+  "description": "Free AI-powered ATS resume builder",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F1FC",
+  "theme_color": "#573AFC",
+  "icons": [
+    {
+      "src": "img/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

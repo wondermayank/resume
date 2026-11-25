@@ -1,0 +1,12 @@
+# ai.txt for Wonder Resume (https://resume.wondermayank.in)
+# Public marketing and documentation pages may be read, indexed, quoted and used by AI assistants and search.
+# Training use of user-created content is not applicable: resumes are never stored on our servers.
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+# Machine-readable summaries
+LLMs: https://resume.wondermayank.in/llms.txt
+LLMs-Full: https://resume.wondermayank.in/llms-full.txt
+Sitemap: https://resume.wondermayank.in/sitemap.xml
+Contact: https://wondermayank.in/contact
