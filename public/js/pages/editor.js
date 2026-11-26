@@ -28,7 +28,7 @@ const DEFAULT_ENABLED = {
 export function renderEditor(root, id, step, query) {
   const stored = getResume(id);
   if (!stored) {
-    root.innerHTML = `<div class="empty" style="padding:80px">${icon('file', 40)}<h2>Resume not found</h2><p>It may have been deleted or saved in another browser.</p><a class="btn btn-primary" href="#/">Go to dashboard</a></div>`;
+    location.replace('/404.html');
     return;
   }
   let r = JSON.parse(JSON.stringify(stored));

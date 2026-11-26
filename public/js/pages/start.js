@@ -5,9 +5,9 @@ import { ai, extractFile, fetchJob } from '../api.js';
 import { EXPERIENCE_LEVELS, JOB_PROFILES } from '../data.js';
 
 const MODES = [
-  { id: 'ai', title: 'Build with AI', badge: 'Recommended', desc: 'Answer a few questions and let AI create your resume.', icon: 'sparkles' },
-  { id: 'upload', title: 'Upload existing resume', desc: 'Import your old resume (PDF/DOCX) and improve it.', icon: 'upload' },
-  { id: 'scratch', title: 'Start from scratch', desc: 'Create a resume manually using a template.', icon: 'filePlus' },
+  { id: 'ai', title: 'Write with AI', badge: 'Best choice', desc: 'Tell us about yourself. AI writes your resume.', icon: 'sparkles' },
+  { id: 'upload', title: 'Upload old resume', desc: 'Add your old PDF or Word file. We make it better.', icon: 'upload' },
+  { id: 'scratch', title: 'Start from zero', desc: 'Pick a template and type it yourself.', icon: 'filePlus' },
 ];
 
 const AI_PROMPT = {
@@ -29,55 +29,57 @@ export function renderStart(view, query) {
   const st = { mode: query.get('mode') || 'ai', level: 'fresher', job: query.get('job') || '', jd: '', file: null };
 
   view.innerHTML = `<div class="wiz-card">
-    <div class="page-head"><div><h1>Let's build your resume!</h1><p>Choose how you want to get started. You can change anything later.</p></div></div>
+    <div class="page-head"><div><h1>Let's make your resume</h1><p>Pick how to start. You can change anything later.</p></div></div>
 
     <div class="wiz-step"><h3>1. How do you want to start?</h3><p></p>
       <div class="start-grid" id="modes">${MODES.map((m) => `<button class="start-card ${st.mode === m.id ? 'on' : ''}" data-mode="${m.id}">${m.badge ? `<span class="badge">${m.badge}</span>` : ''}${icon(m.icon, 30)}<b>${m.title}</b><p>${m.desc}</p></button>`).join('')}</div>
     </div>
 
-    <div class="wiz-step"><h3>2. Your experience level</h3><p>This decides which sections we show first.</p>
+    <div class="wiz-step"><h3>2. How much work experience do you have?</h3><p>This tells us what to show first.</p>
       <div class="level-grid" id="levels">${EXPERIENCE_LEVELS.map((l) => `<button class="level ${st.level === l.id ? 'on' : ''}" data-level="${l.id}">${icon(l.icon, 22)}<b>${l.label}</b><small>${l.desc}</small></button>`).join('')}</div>
     </div>
 
-    <div class="wiz-step"><h3>3. Target job</h3><p>Choose a job profile or type your own. Optional: paste the job description for a tailored resume.</p>
-      <div class="field"><div class="with-ic">${icon('search', 18)}<input class="input" id="job" list="job-profiles" placeholder="Search job profiles, e.g. Data Analyst" value="${esc(st.job)}"></div></div>
+    <div class="wiz-step"><h3>3. Which job do you want?</h3><p>Pick a job or type your own. You can also paste the job post to fit your resume to it.</p>
+      <div class="field"><div class="with-ic">${icon('search', 18)}<input class="input" id="job" list="job-profiles" placeholder="Type a job, like Data Analyst" value="${esc(st.job)}"></div></div>
       <div class="chips" id="job-chips" style="margin:-6px 0 16px">${JOB_PROFILES.slice(0, 10).map((j) => `<button class="chip" data-job="${esc(j)}">${esc(j)}</button>`).join('')}</div>
-      <details id="jd-wrap"><summary class="link-btn" style="margin-bottom:12px">${icon('plus', 16)} Add a job description (optional)</summary>
-        <div class="field"><label for="jd">Job description</label><textarea class="textarea" id="jd" rows="6" placeholder="Paste the full job description here…"></textarea></div>
-        <div class="field"><label for="jd-url">…or job listing URL <span class="opt">(Optional)</span></label>
+      <details id="jd-wrap"><summary class="link-btn" style="margin-bottom:12px">${icon('plus', 16)} Add a job post (optional)</summary>
+        <div class="field"><label for="jd">Job post</label><textarea class="textarea" id="jd" rows="6" placeholder="Paste the full job post here…"></textarea></div>
+        <div class="field"><label for="jd-url">…or the link to the job post <span class="opt">(Optional)</span></label>
           <div style="display:flex;gap:8px"><input class="input" id="jd-url" placeholder="https://…"><button class="btn" id="jd-fetch">Fetch</button></div></div>
       </details>
     </div>
 
     <div class="wiz-step" id="step4"></div>
-    <p class="small muted">By continuing you agree to the <a href="#/terms">Terms &amp; Conditions</a> and <a href="#/privacy">Privacy Policy</a>. AI features send your text (never your photo) to Google Gemini.</p>
+    <p class="small muted">By going ahead, you agree to the <a href="https://wondermayank.in/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="https://wondermayank.in/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. When you use AI, your text (never your photo) goes to Google Gemini.</p>
   </div>`;
 
   const drawStep4 = () => {
     const el = $('#step4', view);
     if (st.mode === 'ai') {
       const ex = AI_PROMPT[['student', 'fresher'].includes(st.level) ? 'fresher' : 'experienced'];
-      el.innerHTML = `<h3>4. Tell us about yourself</h3><p>Write in plain words — Hindi-English mix is fine. AI will turn it into a professional resume. It will <b>only</b> use what you write here; it never invents experience.</p>
-        <div class="hint">${icon('info', 18)}<div>Cover: contact details, education, jobs/internships/projects with dates, skills, and any real numbers (followers, sales, marks).</div></div>
+      el.innerHTML = `<h3>4. Tell us about yourself</h3><p>Write in simple words. Hindi and English mixed is fine. AI turns it into a neat resume. It uses <b>only</b> what you write and never makes things up.</p>
+        <div class="hint">${icon('info', 18)}<div>Write your contact details, education, jobs or projects with dates, skills, and real numbers (like marks or sales).</div></div>
         <div class="field"><textarea class="textarea" id="about" rows="11" placeholder="${esc(ex)}"></textarea></div>
-        <button class="btn btn-primary btn-lg" id="go">${icon('sparkles', 18)} Generate my resume</button>
-        <button class="btn btn-ghost" id="skip-ai">Skip — fill a form instead</button>`;
+        <button class="btn btn-primary btn-lg" id="go">${icon('sparkles', 18)} Write my resume</button>
+        <button class="btn btn-ghost" id="skip-ai">Skip. I will type it myself</button>`;
       $('#go', el).addEventListener('click', (e) => go(e.currentTarget));
       $('#skip-ai', el).addEventListener('click', () => { st.mode = 'scratch'; go(); });
     } else if (st.mode === 'upload') {
-      el.innerHTML = `<h3>4. Upload your resume</h3><p>PDF, DOCX or TXT up to 5 MB. Files are read in memory and not stored.</p>
+      el.innerHTML = `<h3>4. Upload your resume</h3><p>PDF, Word or TXT file, up to 4 MB. Your file is read in memory and not stored.</p>
         <label class="drop" id="drop">${icon('cloud', 40)}<p><b>Drag &amp; drop your file here</b><br><span class="muted">or click to browse</span></p><input type="file" id="file" accept=".pdf,.docx,.txt" hidden></label>
         <p id="fname" class="muted"></p><div class="progress hidden" id="prog"><i></i></div>
-        <button class="btn btn-primary btn-lg" id="go" disabled>${icon('sparkles', 18)} Import &amp; improve</button>`;
+        <button class="btn btn-primary btn-lg" id="go" disabled title="Choose a file first">${icon('sparkles', 18)} Upload and improve</button>`;
       const drop = $('#drop', el);
-      const setFile = (f) => { st.file = f; $('#fname', el).textContent = f ? `Selected: ${f.name}` : ''; $('#go', el).disabled = !f; };
+      const setFile = (f) => {
+        if (f && (!/\.(pdf|docx|txt)$/i.test(f.name) || f.size > 4 * 1024 * 1024)) { toast(!/\.(pdf|docx|txt)$/i.test(f.name) ? 'Please choose a PDF, DOCX or TXT file.' : 'That file is over 4 MB. Please choose a smaller one.', 'error', 5000); f = null; }
+        st.file = f; $('#fname', el).textContent = f ? `Selected: ${f.name}` : ''; $('#go', el).disabled = !f; };
       $('#file', el).addEventListener('change', (e) => setFile(e.target.files[0]));
       ['dragover', 'dragenter'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
       ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('over')));
       drop.addEventListener('drop', (e) => { e.preventDefault(); setFile(e.dataTransfer.files[0]); });
       $('#go', el).addEventListener('click', (e) => go(e.currentTarget));
     } else {
-      el.innerHTML = `<h3>4. Ready</h3><p>We'll open the editor with the right sections for you. AI help is available on every field.</p>
+      el.innerHTML = `<h3>4. All set</h3><p>We will open the editor for you. You can ask AI for help on any box.</p>
         <button class="btn btn-primary btn-lg" id="go">Open the editor ${icon('arrowRight', 18)}</button>`;
       $('#go', el).addEventListener('click', () => go());
     }

@@ -53,7 +53,7 @@ public/
 - **API key:** lives only in `.env` (git-ignored), read only by `server/ai/provider.js`. It is never sent to the browser, logged, or included in error messages. Never commit `.env`; on a host, set `GEMINI_API_KEY` in the dashboard's environment variables.
 - **Headers:** strict Content-Security-Policy (no inline scripts), clickjacking protection, no-sniff, no-referrer, COOP/CORP, HSTS over HTTPS (`server/middleware/security.js`).
 - **API protection:** same-origin check + custom header on every POST, per-minute rate limit, per-user and site-wide daily AI caps, input size limits, response caching.
-- **Uploads:** 5 MB max, real file-type check (magic bytes), processed in memory and discarded.
+- **Uploads:** 4 MB max, real file-type check (magic bytes), processed in memory and discarded.
 - **Job-link fetcher:** http(s) only, blocks private/internal addresses on every redirect, 1 MB read cap.
 - **Production:** set `FORCE_HTTPS=1` and `TRUST_PROXY=1` (when behind a proxy). Static serving refuses dotfiles.
 

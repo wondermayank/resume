@@ -42,10 +42,8 @@ app.get(['/_headers', '/security.txt'], (_req, res) => res.status(404).send('Not
 
 // Only the public/ folder is served. dotfiles (like .env) are always refused.
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'], dotfiles: 'deny', index: 'index.html', maxAge: '1h' }));
-app.get('*', (req, res) => {
-  if (/\/\.|\.(env|js|json|map|md)$/i.test(req.path)) return res.status(404).send('Not found');
-  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
-});
+// Any other address is a real 404: show the 404 page (the app itself lives at / and uses #/ routes).
+app.get('*', (_req, res) => res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html')));
 
 // Never leak stack traces or internal messages to the browser.
 app.use((err, _req, res, _next) => {

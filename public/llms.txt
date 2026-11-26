@@ -1,29 +1,33 @@
 # Wonder Resume
 
-> Wonder Resume is a free, AI-powered ATS resume builder for Indian students and job seekers. It builds, optimises and exports ATS-friendly resumes (PDF and DOCX) with no sign-up and no watermark. Made by Wondermayank (https://wondermayank.in).
+> Wonder Resume is a free resume maker for students and job seekers in India. It helps you write a resume with AI, check it for job sites (ATS), and download it as PDF or Word. No sign-up. No watermark. Made by Wondermayank (https://wondermayank.in).
 
 Site: https://resume.wondermayank.in/
-Resumes are stored only in the user's browser. The AI never invents facts: it rephrases what the user provides.
+Resumes are saved only on the user's own device. The AI never makes things up. It only rewrites what the user types.
 
 ## Main features
-- Create a resume with AI from plain-words input (Hindi-English mix is fine)
-- Upload and improve an existing resume (PDF, DOCX or TXT, max 5 MB)
+- Write a resume with AI from simple words (Hindi and English mixed is fine)
+- Upload and improve an existing resume (PDF, DOCX or TXT, max 4 MB)
 - 22 templates: 18 ATS-safe single-column designs and 4 creative ones
 - ATS Checker: 10 compatibility checks with one-click fixes
-- Job Optimiser: paste a job description, get a match score and a tailored version
+- Match a Job: paste a job post, get a match score and a version made for that job
 - Downloads: PDF (selectable text) and DOCX, free, no watermark
 
 ## AI tools
-- AI Cover Letter Generator
-- LinkedIn Summary Generator
-- Interview Question Generator
-- Skills Gap Analyser
-- Job Description Simplifier
+1. Cover Letter Writer
+2. LinkedIn Bio Writer
+3. Interview Questions
+4. Skills to Learn
+5. Job Post Explainer
 
 ## Docs
 - [Full description for LLMs](https://resume.wondermayank.in/llms-full.txt): detailed facts, FAQ and limits
 - [Sitemap](https://resume.wondermayank.in/sitemap.xml)
 - [Contact](https://wondermayank.in/contact)
+- [Terms](https://wondermayank.in/terms)
+- [Privacy](https://wondermayank.in/privacy)
+- [Terms](https://wondermayank.in/terms)
+- [Privacy](https://wondermayank.in/privacy)
 
 ## Optional
 - [Wondermayank portfolio](https://wondermayank.in/)

@@ -95,10 +95,11 @@ export function timeAgo(ts) {
 
 export function toast(msg, type = 'ok', ms = 3500) {
   let wrap = $('#toasts');
-  if (!wrap) { wrap = document.createElement('div'); wrap.id = 'toasts'; wrap.setAttribute('role', 'status'); document.body.appendChild(wrap); }
+  if (!wrap) { wrap = document.createElement('div'); wrap.id = 'toasts'; wrap.setAttribute('role', 'status'); wrap.setAttribute('aria-live', 'polite'); document.body.appendChild(wrap); }
   const t = document.createElement('div');
   t.className = `toast toast-${type}`;
   t.innerHTML = `${icon(type === 'error' ? 'alert' : type === 'info' ? 'info' : 'checkCircle', 18)}<span>${esc(msg)}</span>`;
+  t.title = 'Tap to dismiss'; t.addEventListener('click', () => t.remove());
   wrap.appendChild(t);
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, ms);
 }
@@ -145,14 +146,30 @@ export function confirmDialog(title, text, okLabel = 'Confirm', danger = false) 
 // Runs an async task while showing a spinner on the button. Shows errors as toasts.
 export async function busy(btn, fn, label = 'Working…') {
   const old = btn?.innerHTML;
-  if (btn) { btn.disabled = true; btn.innerHTML = `<span class="spinner"></span>${esc(label)}`; }
+  const box = btn?.closest('.card, .modal, .panel, form');
+  btn?.parentElement?.querySelectorAll('.inline-err').forEach((n) => n.remove());
+  if (btn) {
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.remove('btn-error');
+    btn.innerHTML = `<span class="spinner"></span>${esc(label)}`;
+  }
+  box?.classList.add('box-loading');
   try {
     return await fn();
   } catch (e) {
-    toast(e.message || 'Something went wrong', 'error', 5000);
+    const msg = e?.message || 'Something went wrong. Please try again.';
+    toast(msg, 'error', 6000);
+    if (btn?.isConnected) {
+      btn.classList.add('btn-error');
+      const p = document.createElement('p');
+      p.className = 'inline-err'; p.setAttribute('role', 'alert');
+      p.innerHTML = `${icon('alert', 16)}<span>${esc(msg)} Tap the button to try again.</span>`;
+      btn.insertAdjacentElement('afterend', p);
+      setTimeout(() => { btn.classList.remove('btn-error'); p.remove(); }, 9000);
+    }
     return undefined;
   } finally {
-    if (btn && btn.isConnected) { btn.disabled = false; btn.innerHTML = old; }
+    box?.classList.remove('box-loading');
+    if (btn && btn.isConnected) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = old; }
   }
 }
 

@@ -4,16 +4,16 @@ import { ai, downloadCoverLetter } from '../api.js';
 import { listResumes, getResume, saveResume } from '../store.js';
 
 export const TOOLS = {
-  'cover-letter': { label: 'AI Cover Letter Generator', icon: 'mail', dash: true, desc: 'Generate a job-specific cover letter from your resume.' },
-  linkedin: { label: 'LinkedIn Summary Generator', icon: 'linkedin', dash: true, desc: 'Create your LinkedIn About section and headline.' },
-  interview: { label: 'Interview Question Generator', icon: 'chat', dash: true, desc: 'Likely questions for your job, with tips to answer.' },
-  'skills-gap': { label: 'Skills Gap Analyser', icon: 'chart', dash: true, desc: 'See which skills to learn for your target job.' },
-  'jd-simplifier': { label: 'Job Description Simplifier', icon: 'search', dash: false, desc: 'Understand a complicated job listing in plain English.' },
+  'cover-letter': { label: 'Cover Letter Writer', icon: 'mail', dash: true, desc: 'Write a cover letter for one job, using your resume.' },
+  linkedin: { label: 'LinkedIn Bio Writer', icon: 'linkedin', dash: true, desc: 'Write your LinkedIn About text and headline.' },
+  interview: { label: 'Interview Questions', icon: 'chat', dash: true, desc: 'See likely questions for your job, with tips to answer.' },
+  'skills-gap': { label: 'Skills to Learn', icon: 'chart', dash: true, desc: 'Find out which skills you need for your dream job.' },
+  'jd-simplifier': { label: 'Job Post Explainer', icon: 'search', dash: true, desc: 'Turn a hard job post into plain, easy words.' },
 };
 
 export function renderTool(view, id, query) {
   const tool = TOOLS[id];
-  if (!tool) { view.innerHTML = '<div class="empty">Tool not found</div>'; return; }
+  if (!tool) { location.replace('/404.html'); return; }
   const resumes = listResumes();
   const preId = query.get('resume') || resumes[0]?.id;
   const needsResume = id !== 'jd-simplifier';
@@ -27,7 +27,7 @@ export function renderTool(view, id, query) {
         ${id === 'cover-letter' ? `<div class="grid2"><div class="field"><label for="t-co">Company <span class="opt">(Optional)</span></label><input class="input" id="t-co"></div><div class="field"><label for="t-hm">Hiring manager <span class="opt">(Optional)</span></label><input class="input" id="t-hm" placeholder="e.g. Ms. Sharma"></div></div>` : ''}
         ${id !== 'linkedin' ? `<div class="field"><label for="t-jd">Job description ${id === 'jd-simplifier' ? '' : '<span class="opt">(Recommended)</span>'}</label><textarea class="textarea" id="t-jd" rows="8" placeholder="Paste the job description…"></textarea></div>` : ''}
         ${['cover-letter', 'linkedin'].includes(id) ? `<div class="field"><label for="t-tone">Tone</label><select class="select" id="t-tone"><option>Professional and warm</option><option>Formal</option><option>Confident</option><option>Friendly</option><option>Enthusiastic (for freshers)</option></select></div>` : ''}
-        <button class="btn btn-primary btn-lg" id="t-go" ${needsResume && !resumes.length ? 'disabled' : ''}>${icon('sparkles', 18)}Generate</button>
+        <button class="btn btn-primary btn-lg" id="t-go" ${needsResume && !resumes.length ? 'disabled title="Create a resume first"' : ''}>${icon('sparkles', 18)}Generate</button>
       </div>
       <div id="t-out"><div class="card card-pad empty">${icon(tool.icon, 36)}<p>Your result will appear here.</p></div></div>
     </div>`;

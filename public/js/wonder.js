@@ -9,27 +9,56 @@ const I = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/>',
   bell: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   tour: '<path d="m3 11 18-8-8 18-2-8z"/>',
+  side: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
 };
 
 export function siteHeader(name = '') {
+  const item = (inner, attrs = '') => `<${attrs.includes('href') ? 'a' : 'button type="button"'} class="wm-mi" role="menuitem" ${attrs}>${inner}`;
+  const close = (attrs) => (attrs.includes('href') ? '</a>' : '</button>');
+  const mi = (ic, label, attrs, sub = '') => `${item(`<span class="wm-mi-ic">${SV(I[ic])}</span><span class="wm-mi-t"><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</span>`, attrs)}${close(attrs)}`;
   return `<header class="wm-nav" id="wm-nav"><div class="wm-wrap">
     <a class="wm-brand" href="#/" aria-label="Wonder Resume home"><span class="wm-brand-mark"><img src="img/logo.svg" alt="" width="32" height="32"></span>
       <span class="wm-brand-text"><span class="wm-brand-name">Wonder<span class="wm-brand-accent">Resume</span></span><span class="wm-brand-by">by wondermayank</span></span></a>
     <div class="wm-nav-right">
-      <nav class="wm-nav-icons" aria-label="Quick links">
-        <a class="wm-ic" href="#/" title="Home" aria-label="Home" id="wm-home">${SV(I.home)}</a>
-        <a class="wm-ic" href="#/new?mode=ai" title="New resume" aria-label="New resume" id="wm-new">${SV(I.spark)}</a>
-        <button class="wm-ic" type="button" id="tour-btn" title="Take a tour" aria-label="Take a tour">${SV(I.tour)}</button>
-        <a class="wm-ic" href="https://wondermayank.in/contact" target="_blank" rel="noopener noreferrer" title="Contact" aria-label="Contact">${SV(I.mail)}</a>
-        <button class="wm-ic" type="button" id="bell" title="Notifications" aria-label="Notifications">${SV(I.bell)}</button>
-      </nav>
-      <button class="wm-user" id="user-chip" type="button"><span class="avatar">${esc((name || 'U')[0].toUpperCase())}</span><span>${esc(name || 'Guest')}</span></button>
-      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark">
         <svg id="themeIconSun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
         <svg id="themeIconMoon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
       </button>
-      <button class="ham-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg class="ham-icon" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path class="ham-top" d="M3 6h18"/><path class="ham-mid" d="M3 12h18"/><path class="ham-bot" d="M3 18h18"/></svg></button>
+      <button class="ham-btn" id="wm-ham" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="wm-menu"><svg class="ham-icon" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path class="ham-top" d="M3 6h18"/><path class="ham-mid" d="M3 12h18"/><path class="ham-bot" d="M3 18h18"/></svg></button>
+    </div>
+    <div class="wm-menu" id="wm-menu" role="menu" aria-label="Main menu">
+      <button class="wm-mi wm-mi-user" id="user-chip" type="button" role="menuitem"><span class="avatar">${esc((name || 'U')[0].toUpperCase())}</span><span class="wm-mi-t"><b>${esc(name || 'Guest')}</b><small>Your profile</small></span></button>
+      ${mi('home', 'Home', 'href="#/"', 'Dashboard')}
+      ${mi('spark', 'New resume', 'href="#/new?mode=ai"', 'Build with AI')}
+      ${mi('tour', 'Take a tour', 'id="tour-btn"', 'See how it works')}
+      ${mi('bell', 'Notifications', 'id="bell"', 'Tips and reminders')}
+      ${mi('mail', 'Contact', 'href="https://wondermayank.in/contact" target="_blank" rel="noopener noreferrer"', 'Say hello')}
+      <span class="wm-mi-mobile">${mi('side', 'Open sidebar', 'id="side-btn"', 'All pages and AI tools')}</span>
     </div></div></header>`;
+}
+
+export function bindHeader() {
+  const ham = document.getElementById('wm-ham'); const menu = document.getElementById('wm-menu');
+  if (!ham || !menu || ham.dataset.bound) return;
+  ham.dataset.bound = '1';
+  const set = (open) => { menu.classList.toggle('open', open); ham.setAttribute('aria-expanded', String(open)); };
+  ham.addEventListener('click', (e) => { e.stopPropagation(); set(!menu.classList.contains('open')); });
+  menu.addEventListener('click', (e) => { if (e.target.closest('.wm-mi')) set(false); });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  const side = document.getElementById('side-btn');
+  if (side) side.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('open'));
+}
+
+/* Offline banner + catch-all for unexpected errors */
+export function bindSafety(toast) {
+  if (window.__wmSafety) return; window.__wmSafety = true;
+  const bar = document.createElement('div'); bar.id = 'wm-offline'; bar.setAttribute('role', 'alert'); bar.hidden = true;
+  bar.textContent = 'You are offline. Your resume is saved on this device. AI features need internet.';
+  document.body.appendChild(bar);
+  const sync = () => { bar.hidden = navigator.onLine; };
+  addEventListener('online', () => { sync(); toast('You are back online.', 'ok'); }); addEventListener('offline', sync); sync();
+  addEventListener('unhandledrejection', (e) => { console.error(e.reason); toast('Something did not work. Please try again.', 'error', 5000); e.preventDefault(); });
 }
 
 // Compact brand for the editor's own top bar.
@@ -123,8 +152,8 @@ export function siteFooter() {
 <div class="wmf-copy">&copy; ${new Date().getFullYear()} WonderMayank. All rights reserved.</div>
 <nav aria-label="Legal" class="wmf-legal">
 <a href="https://wondermayank.in/cookies">Cookies</a>
-<a href="#/terms">Terms</a>
-<a href="#/privacy">Privacy</a>
+<a href="https://wondermayank.in/terms">Terms</a>
+<a href="https://wondermayank.in/privacy">Privacy</a>
 <a href="https://wondermayank.in/disclaimer">Disclaimer</a>
 <a href="https://wondermayank.in/sitemap">Sitemap</a>
 </nav>

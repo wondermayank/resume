@@ -1,15 +1,14 @@
-import { icon, esc, $, $$, modal } from './ui.js';
+import { icon, esc, $, $$, modal, toast } from './ui.js';
 import { getState, setProfile, listResumes } from './store.js';
 import { IN_CITIES, JOB_PROFILES } from './data.js';
 import { renderDashboard } from './pages/dashboard.js';
 import { renderStart } from './pages/start.js';
 import { renderEditor } from './pages/editor.js';
 import { renderResumes, renderTemplates, renderSettings, renderHelp } from './pages/misc.js';
-import { renderTerms, renderPrivacy } from './pages/legal.js';
 import { renderAtsPage, renderOptimiserPage } from './pages/analysis.js';
 import { renderTool, TOOLS } from './pages/tools.js';
 import { API_BASE } from './config.js';
-import { siteHeader, siteFooter, bindTheme, bindTour } from './wonder.js';
+import { siteHeader, siteFooter, bindTheme, bindTour, bindHeader, bindSafety } from './wonder.js';
 export { siteFooter };
 
 // Wake the API server early (Render's free plan sleeps when idle), so AI is
@@ -35,32 +34,32 @@ const NAV = [
   { id: 'home', href: '#/', label: 'Home', icon: 'home' },
   { id: 'resumes', href: '#/resumes', label: 'My Resumes', icon: 'file' },
   { id: 'templates', href: '#/templates', label: 'Templates', icon: 'grid' },
-  { id: 'optimiser', href: '#/optimiser', label: 'Job Optimiser', icon: 'target' },
-  { id: 'ats', href: '#/ats', label: 'ATS Checker', icon: 'shield' },
+  { id: 'optimiser', href: '#/optimiser', label: 'Match a Job', icon: 'target' },
+  { id: 'ats', href: '#/ats', label: 'Check ATS Score', icon: 'shield' },
 ];
 
 function shell(active) {
   const name = userName();
-  const toolsOpen = active === 'tools';
+  const toolsOpen = active === 'tools' || active === 'home';
   return `${siteHeader(name)}<div class="app">
     <aside class="sidebar" id="sidebar">
       <nav class="nav" aria-label="Main">
         ${NAV.map((n) => `<a href="${n.href}" class="${active === n.id ? 'active' : ''}">${icon(n.icon, 22)}${n.label}</a>`).join('')}
-        <button class="nav-item" id="tools-toggle" aria-expanded="${toolsOpen}">${icon('sparkles', 22)}AI Tools${icon('chevDown', 18, `nav-chev ${toolsOpen ? 'open' : ''}`)}</button>
+        <button class="nav-item" id="tools-toggle" aria-expanded="${toolsOpen}">${icon('sparkles', 22)}More Tools${icon('chevDown', 18, `nav-chev ${toolsOpen ? 'open' : ''}`)}</button>
         <div class="sub ${toolsOpen ? 'open' : ''}" id="tools-sub">
-          ${Object.entries(TOOLS).map(([id, t]) => `<a href="#/tools/${id}" class="${location.hash === `#/tools/${id}` ? 'active' : ''}">${t.label}</a>`).join('')}
+          ${Object.entries(TOOLS).map(([id, t], i) => `<a href="#/tools/${id}" class="${location.hash === `#/tools/${id}` ? 'active' : ''}"><span class="n">${i + 1}</span>${t.label}</a>`).join('')}
         </div>
       </nav>
       <div class="side-spacer"></div>
       <div class="side-sep"></div>
       <nav class="nav">
-        <a href="#/help" class="${active === 'help' ? 'active' : ''}">${icon('help', 22)}Help &amp; Guides</a>
+        <a href="#/help" class="${active === 'help' ? 'active' : ''}">${icon('help', 22)}Help</a>
         <a href="#/settings" class="${active === 'settings' ? 'active' : ''}">${icon('settings', 22)}Settings</a>
       </nav>
       <div class="side-sep"></div>
-      <div class="free-box">
-        <h4>${icon('crown', 22)}100% Free</h4>
-        <ul>${['Build & download resumes', 'ATS-friendly templates', 'AI writing assistant', 'No watermark'].map((x) => `<li>${icon('check', 16)}${x}</li>`).join('')}</ul>
+      <div class="side-free">
+        <h4>${icon('crown', 20)}Free to use</h4>
+        <ol>${['Make and download resumes', 'Clean ATS templates', 'AI help while you write', 'No watermark'].map((x, i) => `<li><span class="n">${i + 1}</span>${x}</li>`).join('')}</ol>
       </div>
     </aside>
     <div class="main"><main class="page" id="view"></main></div>
@@ -72,7 +71,6 @@ function bindShell() {
     $('#tools-sub').classList.toggle('open');
     $('#tools-toggle .nav-chev').classList.toggle('open');
   });
-  $('#menu-btn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
   $$('#sidebar a').forEach((a) => a.addEventListener('click', () => $('#sidebar').classList.remove('open')));
   $('#bell').addEventListener('click', () => modal({ title: 'Notifications', body: '<p class="muted">You\'re all caught up. Tips and reminders will appear here.</p>' }));
   $('#user-chip').addEventListener('click', () => {
@@ -108,6 +106,8 @@ function route() {
   root.innerHTML = shell(active);
   bindShell();
   bindTheme();
+  bindHeader();
+  bindSafety(toast);
   bindTour(active);
   const view = $('#view');
   switch (a) {
@@ -120,11 +120,9 @@ function route() {
     case 'tools': cleanup = renderTool(view, b || 'cover-letter', query); break;
     case 'settings': cleanup = renderSettings(view); break;
     case 'help': cleanup = renderHelp(view); break;
-    case 'terms': cleanup = renderTerms(view); break;
-    case 'privacy': cleanup = renderPrivacy(view); break;
-    default: view.innerHTML = `<div class="empty"><h2>Page not found</h2><p><a href="#/">Go home</a></p></div>`;
+    default: location.replace('/404.html');
   }
-  document.title = a === 'terms' ? 'Terms & Conditions – Wonder Resume' : a === 'privacy' ? 'Privacy Policy – Wonder Resume' : 'Wonder Resume – Free ATS Resume Builder';
+  document.title = 'Wonder Resume – Free ATS Resume Builder';
 }
 
 window.addEventListener('hashchange', route);
