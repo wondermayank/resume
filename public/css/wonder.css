@@ -461,3 +461,24 @@ input:invalid:not(:placeholder-shown):not(:focus){border-color:var(--red-ink)}
 .mw span{display:flex;flex-direction:column}.mw b{color:var(--ink);font-size:16px}.mw small{color:var(--muted)}
 .mw:hover{background:var(--primary);color:var(--on-primary);transform:translateY(-3px);border-color:var(--primary)}.mw:hover b,.mw:hover small{color:inherit}
 @media(max-width:800px){.mw-row{grid-template-columns:1fr}}
+
+/* ===== Home spacing (clear, even rhythm) ===== */
+.dash{padding:8px 0 96px}
+.dash .dash-sec{margin-top:64px}
+.dash .hero-home{margin-top:4px}
+.dash .dash-sec>h2,.dash .list-head h2{margin:0 0 8px;line-height:1.25}
+.dash .list-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 20px}
+.dash .list-head h2{margin:0}
+.dash .sec-sub{margin:0 0 26px;color:var(--muted);line-height:1.5}
+.dash .dash-sec>h2.sec-title:not(:has(+ .sec-sub)){margin-bottom:24px}
+.dash .num-row{gap:24px 28px;margin:0 0 32px}
+.dash .num-list{margin:0}
+.dash .num-item{padding:18px 14px}
+.dash .health .checklist.inline{margin:0 0 26px;gap:14px 30px}
+.dash .mw-row{margin-top:0;gap:20px}
+.dash .mw{padding:20px 22px}
+.dash .rlist{margin-top:0}
+.dash .empty{padding:28px 20px 34px}
+.dash .mascot-empty p{margin:6px 0 18px}
+@media(max-width:860px){.dash .dash-sec{margin-top:48px}.dash{padding-bottom:110px}}
+.dash{max-width:1180px;margin-left:auto;margin-right:auto}

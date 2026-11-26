@@ -39,7 +39,7 @@ public/
   js/schema.js          Shared resume schema (used by browser and server)
   js/store.js           Local-first storage (browser localStorage)
   js/render.js          Resume renderer (preview + PDF) and ATS plain text
-  js/templates.js       22 templates (18 ATS-safe, 4 creative)
+  js/templates.js       40 templates (34 ATS-safe, 6 creative)
   js/ats.js             10 ATS compatibility checks + one-click fixes
   js/pages/*            Dashboard, onboarding, editor, analysis, tools, misc
 ```

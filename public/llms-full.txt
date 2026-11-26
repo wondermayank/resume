@@ -8,7 +8,7 @@ Resumes are saved only on the user's own device. The AI never makes things up. I
 ## Main features
 - Write a resume with AI from simple words (Hindi and English mixed is fine)
 - Upload and improve an existing resume (PDF, DOCX or TXT, max 4 MB)
-- 22 templates: 18 ATS-safe single-column designs and 4 creative ones
+- 40 templates (most are ATS-safe single-column): classic, modern, fresher, IT, business, teaching, health, government, CA and creative
 - ATS Checker: 10 compatibility checks with one-click fixes
 - Match a Job: paste a job post, get a match score and a version made for that job
 - Downloads: PDF (selectable text) and DOCX, free, no watermark
@@ -46,7 +46,7 @@ Freshers, students and working professionals in India (and elsewhere) who need a
 1. Choose a job profile or paste a job description.
 2. Describe yourself in plain words, or upload an old resume. AI turns it into a structured resume.
 3. Edit each section (details, summary, experience, education, skills, projects).
-4. Pick one of 22 templates. Switching templates keeps the content.
+4. Pick one of 40 templates. Switching templates keeps the content.
 5. Run the ATS check and the Job Optimiser, then download as PDF or DOCX.
 
 ## ATS Checker
