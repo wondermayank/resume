@@ -92,13 +92,21 @@ export function renderDashboard(view) {
     const steps = [['Pick a job', 'Choose a job, or paste a job post.'], ['Add your details', 'Fill in your info. AI can help you write.'], ['Choose a design', 'Pick from 20+ clean templates.'], ['Download', 'Get a PDF or Word file. It is free.']];
 
     view.innerHTML = `<div class="dash">
-      <section class="hello"><h1><span aria-hidden="true" style="color:var(--primary)">${icon('sparkles', 30)}</span> Hi ${esc(name || 'there')},</h1><p>Make a good resume in a few minutes. It is free.</p></section>
-
-      <section class="quick">
-        <a class="quick-card featured" href="#/new?mode=ai">${icon('filePlus', 40)}<b>Create Resume</b><span>Let AI write it with you</span></a>
-        <a class="quick-card" href="#/new?mode=upload">${icon('upload', 40)}<b>Upload Old Resume</b><span>Make it better</span></a>
-        <a class="quick-card" href="#/optimiser">${icon('target', 40)}<b>Match a Job</b><span>Fit your resume to one job</span></a>
-        <a class="quick-card" href="#/ats">${icon('shieldCheck', 40)}<b>Check ATS Score</b><span>See if job sites can read it</span></a>
+      <section class="hero-home">
+        <div class="hero-txt">
+          <span class="hero-pill">${icon('sparkles', 16)} Free. No sign up.</span>
+          <h1>Hi ${esc(name || 'there')}, let's make your resume</h1>
+          <p>Tell us about yourself in simple words. AI writes a neat resume for you. Download it as PDF or Word in minutes.</p>
+          <div class="hero-actions"><a class="btn btn-light btn-lg" href="#/new">${icon('filePlus', 20)} Create my resume</a><a class="btn btn-ghost-light btn-lg" href="#/templates">See templates</a></div>
+          <ul class="hero-points"><li>${icon('check', 16)}ATS friendly</li><li>${icon('check', 16)}No watermark</li><li>${icon('check', 16)}Works on your phone</li></ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hp hp-back"></div>
+          <div class="hp hp-front"><i class="nm"></i><i class="hd"></i><i class="ln" style="width:100%"></i><i class="ln" style="width:86%"></i><i class="ln" style="width:92%"></i><i class="sc"></i><i class="ln" style="width:100%"></i><i class="ln" style="width:70%"></i><i class="sc"></i><i class="ln" style="width:90%"></i><i class="ln" style="width:60%"></i></div>
+          <span class="hchip c1">${icon('shieldCheck', 18)} ATS ready</span>
+          <span class="hchip c2">${icon('sparkles', 18)} AI written</span>
+          <span class="hchip c3">${icon('download', 18)} PDF and Word</span>
+        </div>
       </section>
 
       <section class="dash-sec"><div class="list-head"><h2>My Resumes <span>(${resumes.length})</span></h2>${resumes.length ? '<a href="#/resumes" class="link-btn">See all</a>' : ''}</div>
@@ -118,6 +126,13 @@ export function renderDashboard(view) {
         <ul class="checklist inline">${[['Layout', st('formatting')], ['Keywords', st('keywords')], ['Sections', sectionsOk], ['Easy to read', st('readability')]]
           .map(([l, s]) => `<li><span class="tick ${checks ? (s === 'pass' ? '' : s) : ''}">${icon(s === 'pass' || !checks ? 'check' : s === 'fail' ? 'x' : 'alert', 15)}</span>${l}</li>`).join('')}</ul>
         <a class="btn btn-outline" href="#/ats${latest ? `/${latest.id}` : ''}">Check my resume ${icon('arrowRight', 18)}</a>
+      </section>
+      <section class="dash-sec more-ways"><h2 class="sec-title">More ways to start</h2>
+        <div class="mw-row">
+          <a class="mw" href="#/new?mode=upload">${icon('upload', 26)}<span><b>Upload Old Resume</b><small>Make it better</small></span></a>
+          <a class="mw" href="#/optimiser">${icon('target', 26)}<span><b>Match a Job</b><small>Fit your resume to one job</small></span></a>
+          <a class="mw" href="#/ats">${icon('shieldCheck', 26)}<span><b>Check ATS Score</b><small>See if job sites can read it</small></span></a>
+        </div>
       </section>
     </div>`;
 

@@ -43,8 +43,8 @@ function shell(active) {
   const name = userName();
   const toolsOpen = active === 'tools';
   const moreOpen = active === 'help' || active === 'settings';
-  let rail = false;
-  try { rail = localStorage.getItem('wr_rail') === '1'; } catch (e) { /* ignore */ }
+  let rail = true; // small by default
+  try { rail = localStorage.getItem('wr_rail') !== '0'; } catch (e) { /* ignore */ }
   const group = (id, ic, label, open, body) => `<button class="nav-item" id="${id}-toggle" data-group="${id}" aria-expanded="${open}" title="${label}">${icon(ic, 22)}<span class="lbl">${label}</span>${icon('chevDown', 18, `nav-chev ${open ? 'open' : ''}`)}</button>
         <div class="sub ${open ? 'open' : ''}" id="${id}-sub">${body}</div>`;
   return `${siteHeader(name)}<div class="app ${rail ? 'rail' : ''}" id="app-shell">

@@ -185,8 +185,8 @@ export function bindTheme() {
 const SEEN = 'wr_tour_seen';
 const STEPS = [
   { sel: '.wm-brand', title: 'Welcome to Wonder Resume', text: 'Build an ATS-friendly resume for free. This quick tour shows where everything lives.' },
-  { sel: '.quick-card.featured', title: 'Create a resume', text: 'Start here. Describe yourself in plain words and AI drafts your resume. It never invents facts.' },
-  { sel: '.quick', title: 'Four fast ways to start', text: 'Upload an old resume, tailor one to a job, or check your ATS score.' },
+  { sel: '.hero-home .btn-light', title: 'Create a resume', text: 'Start here. Describe yourself in plain words and AI drafts your resume. It never invents facts.' },
+  { sel: '.more-ways', title: 'More ways to start', text: 'Upload an old resume, fit one to a job, or check your ATS score.' },
   { sel: '#sidebar .nav', title: 'Your menu', text: 'Switch between My Resumes, Templates, Job Optimiser and the ATS Checker.' },
   { sel: '#tools-toggle', title: 'More tools', text: 'Open this for the cover letter, LinkedIn and interview helpers.' },
   { sel: '#themeBtn', title: 'Light and dark', text: 'Switch the look any time. Your choice is remembered.' },
