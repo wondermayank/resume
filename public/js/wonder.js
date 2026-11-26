@@ -33,6 +33,7 @@ export function siteHeader(name = '') {
       ${mi('tour', 'Take a tour', 'id="tour-btn"', 'See how it works')}
       ${mi('bell', 'Notifications', 'id="bell"', 'Tips and reminders')}
       ${mi('mail', 'Contact', 'href="https://wondermayank.in/contact" target="_blank" rel="noopener noreferrer"', 'Say hello')}
+      <span class="install-item" id="install-item" hidden>${mi('spark', 'Install app', 'id="install-btn"', 'Open it like an app, even offline')}</span>
       <span class="wm-mi-mobile">${mi('side', 'Open sidebar', 'id="side-btn"', 'All pages and AI tools')}</span>
     </div></div></header>`;
 }
@@ -46,6 +47,9 @@ export function bindHeader() {
   menu.addEventListener('click', (e) => { if (e.target.closest('.wm-mi')) set(false); });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; document.getElementById('install-item')?.removeAttribute('hidden'); });
+  document.getElementById('install-btn')?.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; document.getElementById('install-item')?.setAttribute('hidden', ''); });
   const side = document.getElementById('side-btn');
   if (side) side.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('open'));
 }

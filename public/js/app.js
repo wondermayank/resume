@@ -8,6 +8,7 @@ import { renderResumes, renderTemplates, renderSettings, renderHelp } from './pa
 import { renderAtsPage, renderOptimiserPage } from './pages/analysis.js';
 import { renderTool, TOOLS } from './pages/tools.js';
 import { API_BASE } from './config.js';
+import { hideLoader } from './ui.js';
 import { siteHeader, siteFooter, bindTheme, bindTour, bindHeader, bindSafety } from './wonder.js';
 export { siteFooter };
 
@@ -131,3 +132,7 @@ function route() {
 window.addEventListener('hashchange', route);
 window.addEventListener('hr:save-error', () => import('./ui.js').then(({ toast }) => toast('Could not save — browser storage is full. Try removing a photo or old resumes.', 'error', 6000)));
 route();
+requestAnimationFrame(() => setTimeout(hideLoader, 450));
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}

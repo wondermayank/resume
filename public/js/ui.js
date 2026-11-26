@@ -144,7 +144,33 @@ export function confirmDialog(title, text, okLabel = 'Confirm', danger = false) 
 }
 
 // Runs an async task while showing a spinner on the button. Shows errors as toasts.
-export async function busy(btn, fn, label = 'Working…') {
+
+/* ---------- full-screen loader (resume paper style) ---------- */
+let tipTimer;
+export function ensureLoader() {
+  let el = document.getElementById('wm-loader');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'wm-loader'; el.className = 'wm-loader'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<div class="wm-lcard"><div style="position:relative"><div class="wm-paper"><div class="nm"></div><div class="hd"></div><i class="ln l1" style="--w:100%"></i><i class="ln l2" style="--w:88%"></i><i class="ln l3" style="--w:94%"></i><i class="sec s2"></i><i class="ln l4" style="--w:100%"></i><i class="ln l5" style="--w:70%"></i><i class="ln l6" style="--w:90%"></i><div class="scan"></div></div><img class="wm-lmascot" src="img/tiny-sad.webp" alt="" onerror="this.remove()"></div><div class="wm-ltext" id="wm-ltext">Loading…</div><div class="wm-lsub" id="wm-lsub"></div><div class="wm-ldots"><i></i><i></i><i></i></div></div>`;
+  document.body.appendChild(el);
+  return el;
+}
+export function showLoader(title = 'Working…', tips = ['Just a moment…', 'Almost there…']) {
+  const el = ensureLoader(); el.classList.remove('boot');
+  el.querySelector('#wm-ltext').textContent = title;
+  let i = 0; const sub = el.querySelector('#wm-lsub'); sub.textContent = tips[0] || '';
+  clearInterval(tipTimer); tipTimer = setInterval(() => { i = (i + 1) % tips.length; sub.textContent = tips[i]; }, 1800);
+  requestAnimationFrame(() => el.classList.add('show'));
+}
+export function hideLoader() {
+  clearInterval(tipTimer);
+  const el = document.getElementById('wm-loader'); if (el) el.classList.remove('show', 'boot');
+}
+
+export async function busy(btn, fn, label = 'Working…', opts = {}) {
+  // If the job takes longer than ~1.2 seconds, show the full-screen resume loader.
+  const slow = setTimeout(() => showLoader(label && label !== '…' ? label.replace(/…$/, '') + '…' : 'Working…', opts.tips || ['Reading your details…', 'Choosing the right words…', 'Checking everything…', 'Almost there…']), 1200);
   const old = btn?.innerHTML;
   const box = btn?.closest('.card, .modal, .panel, form');
   btn?.parentElement?.querySelectorAll('.inline-err').forEach((n) => n.remove());
@@ -168,6 +194,7 @@ export async function busy(btn, fn, label = 'Working…') {
     }
     return undefined;
   } finally {
+    clearTimeout(slow); hideLoader();
     box?.classList.remove('box-loading');
     if (btn && btn.isConnected) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = old; }
   }

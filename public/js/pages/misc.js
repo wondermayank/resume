@@ -11,7 +11,7 @@ export function renderResumes(view) {
     const byParent = new Map();
     view.innerHTML = `<div class="page-head"><div><h1>My Resumes</h1><p>Make a new version for each job. Your first resume is never changed.</p></div>
       <div class="add-row"><label class="btn">${icon('upload', 18)}Add backup<input type="file" id="imp" accept=".json" hidden></label><a class="btn btn-primary" href="#/new">${icon('plus', 18)}New resume</a></div></div>
-      <div class="card rlist" id="rlist">${resumes.length ? resumes.map(resumeRow).join('') : `<div class="empty">${icon('file', 36)}<p>You have no resumes yet.</p><a class="btn btn-primary" href="#/new">Create Resume</a></div>`}</div>`;
+      <div class="card rlist" id="rlist">${resumes.length ? resumes.map(resumeRow).join('') : `<div class="empty mascot-empty"><img src="img/tiny-sad.webp" alt="" width="120" height="auto"><p>You have no resumes yet.</p><a class="btn btn-primary" href="#/new">Create Resume</a></div>`}</div>`;
     void byParent;
     bindResumeRows($('#rlist', view), draw);
     $('#imp', view).addEventListener('change', async (e) => {

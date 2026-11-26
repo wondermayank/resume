@@ -102,7 +102,7 @@ export function renderDashboard(view) {
       </section>
 
       <section class="dash-sec"><div class="list-head"><h2>My Resumes <span>(${resumes.length})</span></h2>${resumes.length ? '<a href="#/resumes" class="link-btn">See all</a>' : ''}</div>
-        <div class="card rlist" id="rlist">${resumes.length ? resumes.slice(0, 5).map(resumeRow).join('') : `<div class="empty">${icon('file', 36)}<p><b>You have no resumes yet.</b><br>Make your first one. It takes about 10 minutes.</p><a class="btn btn-primary" href="#/new">Create Resume</a></div>`}</div>
+        <div class="card rlist" id="rlist">${resumes.length ? resumes.slice(0, 5).map(resumeRow).join('') : `<div class="empty mascot-empty"><img src="img/tiny-sad.webp" alt="" width="120" height="auto"><p><b>You have no resumes yet.</b><br>Make your first one. It takes about 10 minutes.</p><a class="btn btn-primary" href="#/new">Create Resume</a></div>`}</div>
       </section>
 
       <section class="dash-sec"><h2 class="sec-title">How it works</h2>

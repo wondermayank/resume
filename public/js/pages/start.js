@@ -29,17 +29,13 @@ export function renderStart(view, query) {
   const st = { mode: query.get('mode') || 'ai', level: 'fresher', job: query.get('job') || '', jd: '', file: null };
 
   view.innerHTML = `<div class="wiz-card">
-    <div class="page-head"><div><h1>Let's make your resume</h1><p>Pick how to start. You can change anything later.</p></div></div>
+    <div class="page-head"><div><h1>Let's make your resume</h1><p>Answer 3 quick steps. You can change anything later.</p></div></div>
 
-    <div class="wiz-step"><h3>1. How do you want to start?</h3><p></p>
-      <div class="start-grid" id="modes">${MODES.map((m) => `<button class="start-card ${st.mode === m.id ? 'on' : ''}" data-mode="${m.id}">${m.badge ? `<span class="badge">${m.badge}</span>` : ''}${icon(m.icon, 30)}<b>${m.title}</b><p>${m.desc}</p></button>`).join('')}</div>
-    </div>
-
-    <div class="wiz-step"><h3>2. How much work experience do you have?</h3><p>This tells us what to show first.</p>
+    <div class="wiz-step"><h3>1. How much work experience do you have?</h3><p>This tells us what to show first.</p>
       <div class="level-grid" id="levels">${EXPERIENCE_LEVELS.map((l) => `<button class="level ${st.level === l.id ? 'on' : ''}" data-level="${l.id}">${icon(l.icon, 22)}<b>${l.label}</b><small>${l.desc}</small></button>`).join('')}</div>
     </div>
 
-    <div class="wiz-step"><h3>3. Which job do you want?</h3><p>Pick a job or type your own. You can also paste the job post to fit your resume to it.</p>
+    <div class="wiz-step"><h3>2. Which job do you want?</h3><p>Pick a job or type your own. You can also paste the job post to fit your resume to it.</p>
       <div class="field"><div class="with-ic">${icon('search', 18)}<input class="input" id="job" list="job-profiles" placeholder="Type a job, like Data Analyst" value="${esc(st.job)}"></div></div>
       <div class="chips" id="job-chips" style="margin:-6px 0 16px">${JOB_PROFILES.slice(0, 10).map((j) => `<button class="chip" data-job="${esc(j)}">${esc(j)}</button>`).join('')}</div>
       <details id="jd-wrap"><summary class="link-btn" style="margin-bottom:12px">${icon('plus', 16)} Add a job post (optional)</summary>
@@ -50,6 +46,7 @@ export function renderStart(view, query) {
     </div>
 
     <div class="wiz-step" id="step4"></div>
+    <div class="other-ways" id="modes"></div>
     <p class="small muted">By going ahead, you agree to the <a href="https://wondermayank.in/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="https://wondermayank.in/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. When you use AI, your text (never your photo) goes to Google Gemini.</p>
   </div>`;
 
@@ -57,7 +54,7 @@ export function renderStart(view, query) {
     const el = $('#step4', view);
     if (st.mode === 'ai') {
       const ex = AI_PROMPT[['student', 'fresher'].includes(st.level) ? 'fresher' : 'experienced'];
-      el.innerHTML = `<h3>4. Tell us about yourself</h3><p>Write in simple words. Hindi and English mixed is fine. AI turns it into a neat resume. It uses <b>only</b> what you write and never makes things up.</p>
+      el.innerHTML = `<h3>3. Tell us about yourself</h3><p>Write in simple words. Hindi and English mixed is fine. AI turns it into a neat resume. It uses <b>only</b> what you write and never makes things up.</p>
         <div class="hint">${icon('info', 18)}<div>Write your contact details, education, jobs or projects with dates, skills, and real numbers (like marks or sales).</div></div>
         <div class="field"><textarea class="textarea" id="about" rows="11" placeholder="${esc(ex)}"></textarea></div>
         <button class="btn btn-primary btn-lg" id="go">${icon('sparkles', 18)} Write my resume</button>
@@ -65,7 +62,7 @@ export function renderStart(view, query) {
       $('#go', el).addEventListener('click', (e) => go(e.currentTarget));
       $('#skip-ai', el).addEventListener('click', () => { st.mode = 'scratch'; go(); });
     } else if (st.mode === 'upload') {
-      el.innerHTML = `<h3>4. Upload your resume</h3><p>PDF, Word or TXT file, up to 4 MB. Your file is read in memory and not stored.</p>
+      el.innerHTML = `<h3>3. Upload your resume</h3><p>PDF, Word or TXT file, up to 4 MB. Your file is read in memory and not stored.</p>
         <label class="drop" id="drop">${icon('cloud', 40)}<p><b>Drag &amp; drop your file here</b><br><span class="muted">or click to browse</span></p><input type="file" id="file" accept=".pdf,.docx,.txt" hidden></label>
         <p id="fname" class="muted"></p><div class="progress hidden" id="prog"><i></i></div>
         <button class="btn btn-primary btn-lg" id="go" disabled title="Choose a file first">${icon('sparkles', 18)} Upload and improve</button>`;
@@ -79,7 +76,7 @@ export function renderStart(view, query) {
       drop.addEventListener('drop', (e) => { e.preventDefault(); setFile(e.dataTransfer.files[0]); });
       $('#go', el).addEventListener('click', (e) => go(e.currentTarget));
     } else {
-      el.innerHTML = `<h3>4. All set</h3><p>We will open the editor for you. You can ask AI for help on any box.</p>
+      el.innerHTML = `<h3>3. All set</h3><p>We will open the editor for you. You can ask AI for help on any box.</p>
         <button class="btn btn-primary btn-lg" id="go">Open the editor ${icon('arrowRight', 18)}</button>`;
       $('#go', el).addEventListener('click', () => go());
     }
@@ -102,7 +99,7 @@ export function renderStart(view, query) {
     if (st.mode === 'ai') {
       const about = $('#about', view).value.trim();
       if (about.length < 40) { toast('Please write a bit more about yourself (at least a few lines).', 'error'); return; }
-      const data = await busy(btn, () => ai('generate-resume', { about, experienceLevel: st.level, targetJob: st.job }), 'Writing your resume…');
+      const data = await busy(btn, () => ai('generate-resume', { about, experienceLevel: st.level, targetJob: st.job }), 'Writing your resume…', { tips: ['Reading what you wrote…', 'Picking strong action words…', 'Writing your summary…', 'Putting everything in order…'] });
       if (!data) return;
       finish(base, data);
     }
@@ -138,11 +135,12 @@ export function renderStart(view, query) {
     location.hash = `#/editor/${r.id}`;
   }
 
-  $$('[data-mode]', view).forEach((b) => b.addEventListener('click', () => {
-    st.mode = b.dataset.mode;
-    $$('[data-mode]', view).forEach((x) => x.classList.toggle('on', x === b));
-    drawStep4();
-  }));
+  const drawOther = () => {
+    const others = MODES.filter((m) => m.id !== st.mode);
+    $('#modes', view).innerHTML = `<span>Other ways to start:</span>${others.map((m) => `<button class="btn" type="button" data-mode="${m.id}">${icon(m.icon, 18)} ${m.title}</button>`).join('')}`;
+    $$('[data-mode]', view).forEach((b) => b.addEventListener('click', () => { st.mode = b.dataset.mode; drawOther(); drawStep4(); $('#step4', view).scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  };
+  drawOther();
   $$('[data-level]', view).forEach((b) => b.addEventListener('click', () => {
     st.level = b.dataset.level;
     $$('[data-level]', view).forEach((x) => x.classList.toggle('on', x === b));

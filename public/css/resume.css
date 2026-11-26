@@ -76,3 +76,5 @@
   .rs-entry, .rs li { break-inside: avoid; }
   .rs h2 { break-after: avoid; }
 }
+
+.h-box h2 { border: 1.5px solid var(--acc); padding: 3px 8px; color: #111827; background: transparent; letter-spacing: .06em; }

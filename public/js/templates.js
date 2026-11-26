@@ -13,7 +13,7 @@ export const FONTS = {
   Garamond: "'EB Garamond', Garamond, Georgia, serif",
 };
 
-export const ACCENTS = ['#1b7a3e', '#0f766e', '#1d4ed8', '#334155', '#111827', '#7c3aed', '#b91c1c', '#c2410c', '#0369a1', '#a16207'];
+export const ACCENTS = ['#573AFC', '#1b7a3e', '#0f766e', '#1d4ed8', '#334155', '#111827', '#7c3aed', '#b91c1c', '#c2410c', '#0369a1', '#a16207', '#be185d'];
 
 export const CATEGORIES = [
   { id: 'all', label: 'All' },
@@ -23,6 +23,8 @@ export const CATEGORIES = [
   { id: 'executive', label: 'Corporate Executive' },
   { id: 'fresher', label: 'Student / Fresher' },
   { id: 'senior', label: 'Senior Professional' },
+  { id: 'government', label: 'Government Jobs' },
+  { id: 'ca', label: 'CA & Commerce' },
   { id: 'creative', label: 'Creative' },
 ];
 
@@ -47,6 +49,10 @@ export const TEMPLATES = [
   t('senior', 'Senior Professional', 'senior', { desc: 'For senior-level candidates', font: 'Source Serif', accent: '#1f2937', heading: 'caps', header: 'split' }),
   t('consultant', 'Consultant', 'senior', { desc: 'Structured for consulting & strategy', font: 'Georgia', accent: '#0f766e', heading: 'rule' }),
   t('manager', 'Manager', 'senior', { desc: 'Achievements first, compact', font: 'Calibri', accent: '#b91c1c', heading: 'bar' }),
+  t('govt-job', 'Government Job', 'government', { desc: 'Boxed headings, plain and formal for sarkari forms', font: 'Arial', accent: '#111827', heading: 'box' }),
+  t('govt-exam', 'Government Exam Profile', 'government', { desc: 'Centred and neat for SSC, bank and PSU roles', font: 'Calibri', accent: '#1e3a5f', header: 'center', heading: 'rule-center' }),
+  t('ca-fresher', 'CA Fresher', 'ca', { desc: 'Education and articleship first, for new CAs', font: 'Georgia', accent: '#1e3a5f', heading: 'bar' }),
+  t('ca-inter', 'CA Inter / Articleship', 'ca', { desc: 'Clean layout for CA Inter and commerce students', font: 'Calibri', accent: '#0f766e', heading: 'underline' }),
   t('creative', 'Creative Sidebar', 'creative', { ats: false, desc: 'Two-column with photo for creatives', font: 'Poppins', accent: '#1b7a3e', layout: 'sidebar', photo: true, heading: 'caps' }),
   t('studio', 'Studio', 'creative', { ats: false, desc: 'Bold header band with photo', font: 'Poppins', accent: '#7c3aed', header: 'band', photo: true, heading: 'pill' }),
   t('portfolio', 'Portfolio', 'creative', { ats: false, desc: 'Designer-friendly with photo', font: 'Lato', accent: '#c2410c', layout: 'sidebar', photo: true, heading: 'bar' }),

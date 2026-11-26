@@ -101,7 +101,7 @@ export function renderResume(r, opts = {}) {
   }
 
   const vars = `--acc:${st.accent};--font:${st.font};--fs:${st.size}pt;--lh:${st.lh};--pad:${st.margin}mm;--gap:${st.gap}px;--pw:${st.page.w}px;--ph:${st.page.h}px`;
-  return `<article class="rs tpl-${tpl.id} lay-${tpl.layout} hd-${tpl.header} h-${tpl.heading} ${tpl.ats ? 'is-ats' : 'is-creative'}" style="${vars}">
+  return `<article class="rs tpl-${tpl.id} lay-${tpl.layout} hd-${r.style?.header || tpl.header} h-${r.style?.heading || tpl.heading} ${tpl.ats ? 'is-ats' : 'is-creative'}" style="${vars}">
     ${header}${body}
     ${empty && opts.placeholder ? '<p class="rs-empty">Start filling in your details — your resume will appear here as you type.</p>' : ''}
   </article>`;

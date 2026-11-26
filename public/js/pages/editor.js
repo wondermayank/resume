@@ -5,6 +5,7 @@ import { ai, downloadDocx, downloadPdf, inAppBrowser } from '../api.js';
 import { SECTIONS, PERSONAL_FIELDS, hasContent, sectionTitle, sectionKind, visibleSections } from '../schema.js';
 import { renderResume, styleOf, plainText } from '../render.js';
 import { TEMPLATES, CATEGORIES, FONTS, ACCENTS, getTemplate } from '../templates.js';
+import { resumeStrength } from '../strength.js';
 import { runAtsChecks } from '../ats.js';
 import { SAMPLE } from '../data.js';
 import { atsReportHTML, applyAtsFix, grammarReview, jobPanel, printResume, defaultFileName } from './analysis.js';
@@ -96,6 +97,7 @@ export function renderEditor(root, id, step, query) {
     }
     updatePreview();
     updateNavStatus();
+    updateStrength();
     if (!silent) updateSaved();
   }
   const updateUndo = () => { $('#undo', root).disabled = hIndex <= 0; $('#redo', root).disabled = hIndex >= history.length - 1; };
@@ -162,6 +164,27 @@ export function renderEditor(root, id, step, query) {
     })));
   }
 
+  function strengthHtml() {
+    const s = resumeStrength(r);
+    const tone = s.score < 40 ? 'low' : s.score < 65 ? 'mid' : 'high';
+    return `<div class="strength ${tone}" id="strength"><div class="st-top"><b>Resume strength</b><span class="st-score">${s.score}%</span></div>
+      <div class="st-bar" role="progressbar" aria-valuenow="${s.score}" aria-valuemin="0" aria-valuemax="100"><i style="width:${s.score}%"></i></div>
+      <div class="st-label">${s.label}</div>
+      ${s.next ? `<div class="st-next"><small>Your next step</small><p>${esc(s.next.text)}</p><button class="btn btn-sm btn-primary" type="button" data-go="${s.next.go}">Show me</button></div>` : '<div class="st-next"><p>Great work! Your resume looks ready.</p></div>'}</div>`;
+  }
+  function updateStrength() {
+    const el = $('#strength', nav); if (!el) return;
+    el.outerHTML = strengthHtml(); bindStrength();
+  }
+  function bindStrength() {
+    $('[data-go]', nav)?.addEventListener('click', (e) => {
+      const k = e.currentTarget.dataset.go;
+      if (k === 'ats') { setStep('download'); return; }
+      if (k === 'personal' || r.enabled.includes(k)) active = k; else active = 'add';
+      renderNav(); renderForm(); form.scrollTop = 0;
+    });
+  }
+
   /* ---------- left nav ---------- */
   function personalStatus() {
     const req = PERSONAL_FIELDS.filter((f) => f.required);
@@ -173,6 +196,7 @@ export function renderEditor(root, id, step, query) {
     return order;
   }
   function renderNav() {
+    nav.style.overflowY = 'auto';
     if (step !== 'details') {
       nav.innerHTML = `<div class="ed-title"><div><b>${esc(r.title)}</b><small id="saved">Last saved ${timeAgo(r.updatedAt)}</small></div></div>
         <div class="sec-nav">${STEPS.map((s, i) => `<button class="sec-item ${s.id === step ? 'on' : ''}" data-step="${s.id}">${icon(['user', 'grid', 'target', 'download'][i], 20)}${s.label}</button>`).join('')}</div>
@@ -182,6 +206,7 @@ export function renderEditor(root, id, step, query) {
       return;
     }
     nav.innerHTML = `<div class="ed-title"><div style="min-width:0;flex:1"><b id="rtitle">${esc(r.title)}</b><small id="saved">Last saved ${timeAgo(r.updatedAt)}</small></div><button class="icon-btn" id="rename" aria-label="Rename resume">${icon('pencil', 18)}</button></div>
+      ${strengthHtml()}
       <div class="sec-nav" id="sec-nav">
         <button class="sec-item ${active === 'personal' ? 'on' : ''}" data-sec="personal">${icon('user', 21)}Personal Info<span class="ok ${personalStatus()}" data-ok="personal"></span></button>
         ${navItems().map((k) => `<button class="sec-item ${active === k ? 'on' : ''}" data-sec="${k}" draggable="true"><span class="grip" title="Drag to reorder">${icon('drag', 14)}</span>${icon(SECTIONS[k]?.icon || 'file', 21)}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(SECTIONS[k] ? SECTIONS[k].label : sectionTitle(r, k))}</span>${r.hidden[k] ? `<span class="hid" title="Hidden from resume">${icon('eyeOff', 16)}</span>` : `<span class="ok" data-ok="${k}"></span>`}</button>`).join('')}
@@ -189,6 +214,7 @@ export function renderEditor(root, id, step, query) {
       </div>
       ${aiBox()}`;
     updateNavStatus();
+    bindStrength();
     $$('[data-sec]', nav).forEach((b) => b.addEventListener('click', () => { active = b.dataset.sec; renderNav(); renderForm(); form.scrollTop = 0; }));
     $('#rename', nav).addEventListener('click', () => {
       const t = $('#rtitle', nav);
@@ -640,6 +666,8 @@ export function renderEditor(root, id, step, query) {
       <div class="style-panel">
         <div class="field"><label for="st-font">Font</label><select class="select" id="st-font"><option value="">Template default</option>${Object.keys(FONTS).map((f) => `<option ${s.font === f ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
         <div class="field"><span class="lbl">Accent colour</span><div class="swatches">${ACCENTS.map((c) => `<button class="sw ${s.accent === c ? 'on' : ''}" style="background:${c}" data-acc="${c}" aria-label="Accent ${c}"></button>`).join('')}<input type="color" id="st-acc" value="${s.accent || getTemplate(s.template).accent}" style="width:32px;height:30px;border:0;background:none;padding:0" aria-label="Custom colour"></div></div>
+        <div class="field"><label for="st-head">Heading style</label><select class="select" id="st-head"><option value="">Template default</option>${[['rule', 'Line under'], ['caps', 'Spaced capitals'], ['bar', 'Side bar'], ['underline', 'Underlined'], ['pill', 'Rounded tag'], ['box', 'Box'], ['side', 'Heading on the left']].map(([v, l]) => `<option value="${v}" ${s.heading === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div class="field"><label for="st-hdr">Name position</label><select class="select" id="st-hdr"><option value="">Template default</option>${[['left', 'Left'], ['center', 'Centre'], ['split', 'Name left, contact right'], ['band', 'Colour band']].map(([v, l]) => `<option value="${v}" ${s.header === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         ${range('fontSize', 'Font size', 9, 12.5, 0.5, 'pt')}
         ${range('lineHeight', 'Line spacing', 1.1, 1.7, 0.05, '')}
         ${range('margin', 'Page margins', 8, 25, 1, 'mm')}
@@ -659,6 +687,8 @@ export function renderEditor(root, id, step, query) {
       toast(t.ats ? `${t.name} applied` : `${t.name} applied — great for portfolios, but use an ATS-safe template for online applications`, t.ats ? 'ok' : 'info', 4500);
     }));
     $('#st-font', form).addEventListener('change', (e) => { s.font = e.target.value; change(); });
+    $('#st-head', form).addEventListener('change', (e) => { s.heading = e.target.value; change(); });
+    $('#st-hdr', form).addEventListener('change', (e) => { s.header = e.target.value; change(); });
     $$('[data-acc]', form).forEach((b) => b.addEventListener('click', () => { s.accent = b.dataset.acc; change(); $$('[data-acc]', form).forEach((x) => x.classList.toggle('on', x === b)); }));
     $('#st-acc', form).addEventListener('input', (e) => { s.accent = e.target.value; change(); });
     $$('[data-range]', form).forEach((inp) => inp.addEventListener('input', () => { s[inp.dataset.range] = +inp.value; inp.nextElementSibling.textContent = `${inp.value}${inp.dataset.unit}`; change(); }));

@@ -1,7 +1,7 @@
 {
   "name": "Wonder Resume",
   "short_name": "WonderResume",
-  "description": "Free AI-powered ATS resume builder",
+  "description": "Free resume maker. Write with AI, check ATS, download PDF or Word.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,10 +9,56 @@
   "theme_color": "#573AFC",
   "icons": [
     {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "img/logo.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "/",
+  "lang": "en-IN",
+  "categories": [
+    "productivity",
+    "business",
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "New resume",
+      "url": "/#/new",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Check ATS score",
+      "url": "/#/ats",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
