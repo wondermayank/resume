@@ -363,3 +363,21 @@ input:invalid:not(:placeholder-shown):not(:focus){border-color:var(--red-ink)}
 .tip-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .health .checklist.inline{display:flex!important;grid-template-columns:none!important}.health .checklist.inline li{width:auto;flex:none}
 .health .checklist.inline{flex-direction:row!important;flex-wrap:wrap}
+
+/* ===== Small sidebar with folding groups ===== */
+.app{grid-template-columns:230px 1fr;transition:grid-template-columns .25s ease}
+.sidebar{padding:14px 10px;gap:2px;overflow-y:auto}
+.nav a,.nav .nav-item{white-space:nowrap}
+.nav .nav-item .nav-chev{margin-left:auto}
+.sub{display:none}.sub.open{display:block;animation:wmUp .25s ease both}
+.side-collapse{margin-top:8px}.side-collapse svg{transform:rotate(180deg);transition:transform .2s}
+@media(min-width:861px){
+  .app.rail{grid-template-columns:76px 1fr}
+  .rail .lbl,.rail .nav-chev,.rail .sub{display:none!important}
+  .rail .nav a,.rail .nav .nav-item{justify-content:center;padding-left:0;padding-right:0;gap:0}
+  .rail .side-collapse svg{transform:none}
+}
+@media(max-width:860px){.side-collapse{display:none}}
+.side-collapse{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:14px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;text-align:left;transition:background .18s,color .18s}
+.side-collapse:hover{background:var(--primary-soft);color:var(--primary)}
+.nav .nav-item{border:0;background:transparent;font:inherit;cursor:pointer}

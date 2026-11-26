@@ -184,7 +184,7 @@ const STEPS = [
   { sel: '.quick-card.featured', title: 'Create a resume', text: 'Start here. Describe yourself in plain words and AI drafts your resume. It never invents facts.' },
   { sel: '.quick', title: 'Four fast ways to start', text: 'Upload an old resume, tailor one to a job, or check your ATS score.' },
   { sel: '#sidebar .nav', title: 'Your menu', text: 'Switch between My Resumes, Templates, Job Optimiser and the ATS Checker.' },
-  { sel: '#tools-toggle', title: 'AI tools', text: 'Cover letter, LinkedIn summary, interview questions and more.' },
+  { sel: '#tools-toggle', title: 'More tools', text: 'Open this for the cover letter, LinkedIn and interview helpers.' },
   { sel: '#themeBtn', title: 'Light and dark', text: 'Switch the look any time. Your choice is remembered.' },
   { sel: '#tour-btn', title: 'Need this again?', text: 'Tap this button whenever you want to replay the tour.' },
 ];

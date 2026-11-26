@@ -40,36 +40,39 @@ const NAV = [
 
 function shell(active) {
   const name = userName();
-  const toolsOpen = active === 'tools' || active === 'home';
-  return `${siteHeader(name)}<div class="app">
+  const toolsOpen = active === 'tools';
+  const moreOpen = active === 'help' || active === 'settings';
+  let rail = false;
+  try { rail = localStorage.getItem('wr_rail') === '1'; } catch (e) { /* ignore */ }
+  const group = (id, ic, label, open, body) => `<button class="nav-item" id="${id}-toggle" data-group="${id}" aria-expanded="${open}" title="${label}">${icon(ic, 22)}<span class="lbl">${label}</span>${icon('chevDown', 18, `nav-chev ${open ? 'open' : ''}`)}</button>
+        <div class="sub ${open ? 'open' : ''}" id="${id}-sub">${body}</div>`;
+  return `${siteHeader(name)}<div class="app ${rail ? 'rail' : ''}" id="app-shell">
     <aside class="sidebar" id="sidebar">
       <nav class="nav" aria-label="Main">
-        ${NAV.map((n) => `<a href="${n.href}" class="${active === n.id ? 'active' : ''}">${icon(n.icon, 22)}${n.label}</a>`).join('')}
-        <button class="nav-item" id="tools-toggle" aria-expanded="${toolsOpen}">${icon('sparkles', 22)}More Tools${icon('chevDown', 18, `nav-chev ${toolsOpen ? 'open' : ''}`)}</button>
-        <div class="sub ${toolsOpen ? 'open' : ''}" id="tools-sub">
-          ${Object.entries(TOOLS).map(([id, t], i) => `<a href="#/tools/${id}" class="${location.hash === `#/tools/${id}` ? 'active' : ''}"><span class="n">${i + 1}</span>${t.label}</a>`).join('')}
-        </div>
+        ${NAV.map((n) => `<a href="${n.href}" title="${n.label}" class="${active === n.id ? 'active' : ''}">${icon(n.icon, 22)}<span class="lbl">${n.label}</span></a>`).join('')}
+        ${group('tools', 'sparkles', 'More Tools', toolsOpen, Object.entries(TOOLS).map(([id, t], i) => `<a href="#/tools/${id}" class="${location.hash === `#/tools/${id}` ? 'active' : ''}"><span class="n">${i + 1}</span>${t.label}</a>`).join(''))}
+        ${group('more', 'help', 'Help & Settings', moreOpen, `<a href="#/help" class="${active === 'help' ? 'active' : ''}"><span class="n">1</span>Help</a><a href="#/settings" class="${active === 'settings' ? 'active' : ''}"><span class="n">2</span>Settings</a>`)}
       </nav>
       <div class="side-spacer"></div>
-      <div class="side-sep"></div>
-      <nav class="nav">
-        <a href="#/help" class="${active === 'help' ? 'active' : ''}">${icon('help', 22)}Help</a>
-        <a href="#/settings" class="${active === 'settings' ? 'active' : ''}">${icon('settings', 22)}Settings</a>
-      </nav>
-      <div class="side-sep"></div>
-      <div class="side-free">
-        <h4>${icon('crown', 20)}Free to use</h4>
-        <ol>${['Make and download resumes', 'Clean ATS templates', 'AI help while you write', 'No watermark'].map((x, i) => `<li><span class="n">${i + 1}</span>${x}</li>`).join('')}</ol>
-      </div>
+      <button class="nav-item side-collapse" id="side-collapse" type="button" title="Make the menu small or big" aria-label="Make the menu small or big">${icon('chevRight', 20)}<span class="lbl">Make small</span></button>
     </aside>
     <div class="main"><main class="page" id="view"></main></div>
   </div>${siteFooter()}`;
 }
 
 function bindShell() {
-  $('#tools-toggle').addEventListener('click', () => {
-    $('#tools-sub').classList.toggle('open');
-    $('#tools-toggle .nav-chev').classList.toggle('open');
+  const shellEl = $('#app-shell');
+  $$('[data-group]').forEach((btn) => btn.addEventListener('click', () => {
+    if (shellEl.classList.contains('rail')) { shellEl.classList.remove('rail'); try { localStorage.setItem('wr_rail', '0'); } catch (e) { /* ignore */ } }
+    const sub = $(`#${btn.dataset.group}-sub`);
+    const open = !sub.classList.contains('open');
+    sub.classList.toggle('open', open);
+    $('.nav-chev', btn).classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }));
+  $('#side-collapse').addEventListener('click', () => {
+    const on = shellEl.classList.toggle('rail');
+    try { localStorage.setItem('wr_rail', on ? '1' : '0'); } catch (e) { /* ignore */ }
   });
   $$('#sidebar a').forEach((a) => a.addEventListener('click', () => $('#sidebar').classList.remove('open')));
   $('#bell').addEventListener('click', () => modal({ title: 'Notifications', body: '<p class="muted">You\'re all caught up. Tips and reminders will appear here.</p>' }));
